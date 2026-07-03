@@ -15,7 +15,7 @@ class PostController extends Controller
     public function index()
     {
         // Eloquent: Busca todas as músicas carregando os dados do álbum correspondente (belongsTo)
-        $posts = Post::with('user')->get();
+        $posts = Post::with(['user', 'comentarios.user'])->get();
 
         return view('posts.index', compact('posts'));
     }
